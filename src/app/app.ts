@@ -21,7 +21,6 @@ export class AppComponent implements OnInit {
 
   protected readonly sectionLinks: SectionLink[] = [
     { id: 'top', label: 'Artur Blaya' },
-    { id: 'profile', label: 'Profile' },
     { id: 'experience', label: 'Experience' },
     { id: 'education', label: 'Education' },
     { id: 'ai', label: 'AI Experience' },
