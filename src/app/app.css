@@ -13,17 +13,21 @@
   min-width: 0;
 }
 
+main > section[id] {
+  scroll-margin-top: 4rem;
+}
+
 .panel {
   position: relative;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 28px;
+  background-color: var(--paper);
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--paper-strong) 94%, transparent), var(--paper)),
     radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 14%, transparent), transparent 32%),
     radial-gradient(circle at bottom left, rgba(255, 196, 128, 0.12), transparent 28%);
   box-shadow: var(--shadow);
-  backdrop-filter: blur(18px);
 }
 
 .panel::after {
@@ -38,11 +42,12 @@
 
 .hero {
   display: grid;
-  grid-template-columns: 1.5fr 0.9fr;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr);
   gap: 1.5rem;
   min-height: 76vh;
-  padding: 1.5rem 2rem 2rem;
-  align-items: end;
+  padding: 4.25rem 2rem 2rem;
+  align-items: center;
+  background-color: var(--paper-strong);
   background:
     linear-gradient(145deg, color-mix(in srgb, var(--paper-strong) 96%, transparent), color-mix(in srgb, var(--paper) 92%, transparent)),
     radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 26%),
@@ -78,7 +83,7 @@
 .section-kicker,
 .hero-card-label {
   margin: 0 0 0.75rem;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -87,7 +92,9 @@
 
 h1,
 h2,
-h3 {
+h3,
+h4,
+h5 {
   margin: 0;
   font-family:
     -apple-system,
@@ -124,6 +131,11 @@ h3 {
   line-height: 1.8;
 }
 
+.hero-focus {
+  margin: 1rem 0 0;
+  font-weight: 600;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -149,9 +161,11 @@ h3 {
 }
 
 .button-primary {
+  background-color: var(--button-accent);
   background:
-    linear-gradient(180deg, color-mix(in srgb, #ffffff 14%, var(--accent)), color-mix(in srgb, #0f3d74 18%, var(--accent)));
-  color: #ffffff;
+    linear-gradient(180deg, color-mix(in srgb, #ffffff 14%, var(--button-accent)), color-mix(in srgb, #0f3d74 18%, var(--button-accent)));
+  color: var(--button-text);
+  box-shadow: var(--shadow);
   box-shadow:
     0 10px 24px color-mix(in srgb, var(--accent) 26%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.22);
@@ -159,6 +173,7 @@ h3 {
 
 .button-secondary {
   border-color: var(--line);
+  background-color: var(--paper);
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--paper-strong) 96%, transparent), color-mix(in srgb, var(--paper) 88%, transparent)),
     radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 10%, transparent), transparent 38%);
@@ -173,6 +188,7 @@ h3 {
   padding: 1.5rem;
   border-radius: 24px;
   border: 1px solid var(--line);
+  background-color: var(--paper-strong);
   background:
     linear-gradient(160deg, color-mix(in srgb, var(--paper-strong) 98%, transparent), color-mix(in srgb, var(--paper) 96%, transparent)),
     radial-gradient(circle at top center, color-mix(in srgb, var(--accent) 11%, transparent), transparent 34%),
@@ -180,35 +196,6 @@ h3 {
   box-shadow:
     var(--shadow),
     inset 0 1px 0 rgba(255, 255, 255, 0.18);
-}
-
-.hero-photo,
-.profile-photo {
-  margin: 0;
-  overflow: hidden;
-  border-radius: 20px;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--paper-strong) 92%, transparent);
-}
-
-.hero-photo img,
-.profile-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hero-photo {
-  max-width: 11rem;
-  max-height: 11rem;
-  align-self: center;
-  border-radius: 999px;
-}
-
-.profile-photo {
-  margin-top: 1rem;
-  aspect-ratio: 16 / 9;
 }
 
 .hero-card-value {
@@ -236,6 +223,7 @@ h3 {
   gap: 1rem;
   padding: 1rem 1.1rem;
   border-radius: 18px;
+  background-color: var(--paper);
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--paper-strong) 96%, transparent), color-mix(in srgb, var(--paper) 86%, transparent)),
     radial-gradient(circle at right top, color-mix(in srgb, var(--accent) 9%, transparent), transparent 34%);
@@ -252,6 +240,8 @@ h3 {
 }
 
 .contact-item strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
   text-align: right;
 }
 
@@ -280,6 +270,7 @@ h3 {
 
 .timeline-item {
   padding: 1.5rem;
+  background-color: var(--paper);
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--paper-strong) 95%, transparent), color-mix(in srgb, var(--paper) 88%, transparent)),
     radial-gradient(circle at 100% 0, color-mix(in srgb, var(--accent) 10%, transparent), transparent 24%);
@@ -298,10 +289,35 @@ h3 {
 }
 
 .meta {
+  flex-shrink: 0;
   display: grid;
   gap: 0.3rem;
   text-align: right;
   font-size: 0.95rem;
+}
+
+.timeline-role {
+  margin-top: 1.15rem;
+}
+
+.timeline-role + .timeline-role {
+  border-top: 1px solid var(--line);
+  padding-top: 1.15rem;
+}
+
+.role-title {
+  font-size: 1.1rem;
+}
+
+.technologies {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.teaching-heading {
+  margin: 1.5rem 0 1rem;
 }
 
 .highlights {
@@ -348,6 +364,7 @@ h3 {
 .skill-card {
   padding: 1.25rem;
   border-radius: 22px;
+  background-color: var(--paper);
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--paper-strong) 94%, transparent), color-mix(in srgb, var(--paper) 86%, transparent)),
     radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 10%, transparent), transparent 28%);
@@ -369,6 +386,7 @@ h3 {
   padding: 0.55rem 0.85rem;
   border-radius: 999px;
   border: 1px solid rgba(0, 113, 227, 0.12);
+  background-color: var(--accent-soft);
   background:
     linear-gradient(180deg, color-mix(in srgb, #ffffff 10%, var(--accent-soft)), color-mix(in srgb, var(--paper) 16%, var(--accent-soft))),
     radial-gradient(circle at top center, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%);
@@ -387,9 +405,13 @@ h3 {
   margin-bottom: 1rem;
 }
 
+.closing-copy small {
+  color: var(--muted);
+}
+
 @media (max-width: 900px) {
   .page-layout {
-    width: min(100% - 1rem, 100%);
+    width: calc(100% - 1rem);
     padding-top: 0.35rem;
   }
 
@@ -402,13 +424,19 @@ h3 {
 
   .hero {
     min-height: auto;
-    padding: 1.1rem 1.4rem 1.4rem;
+    padding: 4.25rem 1.4rem 1.4rem;
   }
 
   .timeline-topline,
   .contact-item,
   .education-card {
     flex-direction: column;
+  }
+
+  .timeline-topline,
+  .contact-item,
+  .education-card {
+    gap: 0.65rem;
   }
 
   .meta,
@@ -424,8 +452,18 @@ h3 {
     border-radius: 22px;
   }
 
+  h1 {
+    font-size: clamp(2.75rem, 10vw, 3.5rem);
+  }
+
   .hero-actions,
   .button {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
   }
 }

@@ -1,11 +1,18 @@
-<div class="side-index-shell" [class.is-open]="isOpen">
+<div class="side-index-shell" [class.is-open]="isOpen" (keydown.escape)="onEscape(indexButton)">
   <div class="side-index-controls">
-    <button class="theme-toggle" type="button" (click)="onThemeToggle()">
+    <button class="theme-toggle" type="button" (click)="themeToggle.emit()">
       <span class="theme-icon" aria-hidden="true">{{ theme === 'dark' ? '☀' : '☾' }}</span>
       <span class="sr-only">{{ theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme' }}</span>
     </button>
 
-    <button class="index-toggle" type="button" (click)="onToggle()">
+    <button
+      #indexButton
+      class="index-toggle"
+      type="button"
+      aria-controls="section-index"
+      [attr.aria-expanded]="isOpen"
+      (click)="toggle.emit()"
+    >
       <span class="hamburger" [class.is-open]="isOpen" aria-hidden="true">
         <span></span>
         <span></span>
@@ -15,14 +22,15 @@
     </button>
   </div>
 
-  <div class="side-index-overlay" [class.is-open]="isOpen" (click)="onToggle()"></div>
-  <aside class="side-index panel" [class.is-open]="isOpen" [attr.aria-hidden]="!isOpen">
+  <div class="side-index-overlay" [class.is-open]="isOpen" (click)="dismiss.emit()"></div>
+  <aside id="section-index" class="side-index panel" [class.is-open]="isOpen" [attr.aria-hidden]="!isOpen" [attr.inert]="isOpen ? null : ''">
     <p class="side-index-label">Index</p>
     <nav class="side-index-nav" aria-label="Page sections">
       @for (link of links; track link.id) {
         <a
           [href]="'#' + link.id"
           [class.is-active]="activeSectionId === link.id"
+          [attr.tabindex]="isOpen ? null : -1"
           [attr.aria-current]="activeSectionId === link.id ? 'true' : null"
           (click)="onNavigate()"
         >

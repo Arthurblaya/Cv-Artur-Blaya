@@ -40,11 +40,13 @@
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 999px;
+  background-color: var(--paper-strong);
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--paper-strong) 96%, transparent), color-mix(in srgb, var(--paper) 88%, transparent)),
     radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 12%, transparent), transparent 44%);
   color: var(--text);
   box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
   cursor: pointer;
 }
@@ -100,11 +102,13 @@
 .panel {
   border: 1px solid var(--line);
   border-radius: 28px;
+  background-color: var(--paper-strong);
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--paper-strong) 95%, transparent), color-mix(in srgb, var(--paper) 88%, transparent)),
     radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 12%, transparent), transparent 32%),
     radial-gradient(circle at bottom left, rgba(255, 196, 128, 0.08), transparent 24%);
   box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
 
@@ -113,6 +117,9 @@
   top: calc(100% + var(--side-index-gap));
   right: 0;
   width: 15rem;
+  max-height: calc(100vh - 6rem);
+  max-height: calc(100dvh - 6rem);
+  overflow: auto;
   padding: 1rem;
   opacity: 0;
   visibility: hidden;
@@ -148,7 +155,7 @@
 
 .side-index-label {
   margin: 0 0 0.8rem;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -189,12 +196,10 @@
   :host,
   .side-index-shell,
   .side-index-shell.is-open {
-    position: static;
-    width: 100%;
-  }
-
-  .side-index-shell {
-    position: relative;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
   }
 
   .side-index-controls {
@@ -211,6 +216,7 @@
     inset: 0;
     z-index: 1;
     background: rgba(29, 29, 31, 0.16);
+    -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
   }
 
@@ -221,7 +227,7 @@
     bottom: 1rem;
     z-index: 2;
     width: min(18rem, calc(100vw - 2rem));
-    overflow: auto;
+    max-height: none;
     transform: translateY(-0.5rem) scale(0.98);
     transform-origin: top right;
   }
