@@ -500,7 +500,7 @@ h3 {
   flex-direction: column;
   width: min(27rem, calc(100vw - 1.8rem));
   height: min(41rem, calc(100vh - var(--twin-chat-bottom) - var(--twin-chat-size) - 1.4rem));
-  height: min(41rem, calc(100dvh - var(--twin-chat-bottom) - var(--twin-chat-size) - 1.4rem));
+  height: min(41rem, calc(100svh - var(--twin-chat-bottom) - var(--twin-chat-size) - 1.4rem));
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 1rem;

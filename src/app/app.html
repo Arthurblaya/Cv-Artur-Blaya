@@ -157,7 +157,7 @@
     [attr.aria-label]="isTwinChatOpen ? 'Close digital twin chat' : 'Open digital twin chat'"
     [attr.aria-expanded]="isTwinChatOpen"
     aria-controls="twin-chat-panel"
-    (click)="toggleTwinChat()"
+    (click)="toggleTwinChat(twinLauncher)"
   >
     @if (isTwinChatOpen) {
       <span class="twin-chat-close" aria-hidden="true">×</span>

@@ -58,7 +58,8 @@ export class AppComponent implements OnInit {
     this.applyTheme();
   }
 
-  protected toggleTwinChat(): void {
+  protected toggleTwinChat(launcher: HTMLButtonElement): void {
+    launcher.focus({ preventScroll: true });
     this.isTwinChatOpen = !this.isTwinChatOpen;
     this.hasOpenedTwinChat = true;
   }
