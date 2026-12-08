@@ -1,19 +1,29 @@
 :host {
-  --twin-banner-height: 3rem;
+  --twin-banner-height: 0rem;
   display: block;
+}
+
+:host(.has-twin-banner) {
+  --twin-banner-height: 3.75rem;
 }
 
 .twin-banner {
   position: sticky;
-  top: 0;
+  top: 0.5rem;
   z-index: 30;
   display: grid;
-  place-items: center;
-  min-height: var(--twin-banner-height);
-  padding-inline: 0.75rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  width: min(var(--page-max-width), calc(100% - 1rem));
+  min-height: calc(var(--twin-banner-height) - 0.5rem);
+  margin: 0.5rem auto 0;
+  padding-inline: 0.5rem 0.2rem;
   background: var(--paper-strong);
-  background: color-mix(in srgb, var(--accent) 12%, var(--paper-strong));
-  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--accent) 15%, var(--paper-strong));
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0.85rem;
+  box-shadow: var(--shadow);
 }
 
 .twin-banner a {
@@ -27,6 +37,26 @@
   font-size: 0.95rem;
   font-weight: 700;
   text-underline-offset: 0.2em;
+}
+
+.twin-banner-close {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.65rem;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 1.45rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.twin-banner-close:hover {
+  background: var(--accent-soft);
 }
 
 .page-layout {

@@ -1,13 +1,18 @@
-<div class="twin-banner">
-  <a href="https://twin.arturblaya.com/" target="_blank" rel="noopener noreferrer" aria-label="Ask my digital twin (opens in a new tab)">
-    <span aria-hidden="true">✨</span>
-    Ask my digital twin
-    <span aria-hidden="true">↗</span>
-  </a>
-</div>
+@if (showTwinBanner) {
+  <div class="twin-banner">
+    <a href="https://twin.arturblaya.com/" target="_blank" rel="noopener noreferrer" aria-label="Ask my digital twin (opens in a new tab)">
+      <span aria-hidden="true">✨</span>
+      Ask my digital twin
+      <span aria-hidden="true">↗</span>
+    </a>
+    <button class="twin-banner-close" type="button" aria-label="Dismiss digital twin announcement" (click)="dismissTwinBanner()">
+      <span aria-hidden="true">×</span>
+    </button>
+  </div>
+}
 
 <div class="page-layout">
-  <main class="page-shell" id="top">
+  <main class="page-shell" id="top" tabindex="-1">
     <section class="hero panel" aria-labelledby="name">
       <div class="hero-copy">
         <p class="eyebrow">Software Engineer</p>

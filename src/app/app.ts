@@ -8,12 +8,15 @@ import { experience, skillGroups, teaching } from './profile';
   standalone: true,
   imports: [NgTemplateOutlet, SideIndexComponent],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
+  host: { '[class.has-twin-banner]': 'showTwinBanner' }
 })
 export class AppComponent implements OnInit {
   private readonly storageThemeKey = 'arturblaya-theme';
+  private readonly twinBannerStorageKey = 'arturblaya-twin-announcement-dismissed';
   private readonly mobileLayoutQuery = window.matchMedia('(max-width: 900px)');
 
+  protected showTwinBanner = true;
   protected isIndexOpen = false;
   protected activeSectionId = 'top';
   protected isMobileLayout = this.mobileLayoutQuery.matches;
@@ -44,6 +47,12 @@ export class AppComponent implements OnInit {
   }
 
   public ngOnInit(): void {
+    try {
+      this.showTwinBanner = window.sessionStorage.getItem(this.twinBannerStorageKey) !== 'true';
+    } catch {
+      // The announcement can still be dismissed for the current page.
+    }
+
     let storedTheme: string | null = null;
     try {
       storedTheme = window.localStorage.getItem(this.storageThemeKey);
@@ -54,6 +63,16 @@ export class AppComponent implements OnInit {
     const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     this.theme = storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : systemTheme;
     this.applyTheme();
+  }
+
+  protected dismissTwinBanner(): void {
+    this.showTwinBanner = false;
+    try {
+      window.sessionStorage.setItem(this.twinBannerStorageKey, 'true');
+    } catch {
+      // Dismissal still applies for the current page.
+    }
+    document.getElementById('top')?.focus({ preventScroll: true });
   }
 
   protected toggleIndex(): void {
