@@ -8,15 +8,14 @@ import { experience, skillGroups, teaching } from './profile';
   standalone: true,
   imports: [NgTemplateOutlet, SideIndexComponent],
   templateUrl: './app.html',
-  styleUrl: './app.css',
-  host: { '[class.has-twin-banner]': 'showTwinBanner' }
+  styleUrl: './app.css'
 })
 export class AppComponent implements OnInit {
   private readonly storageThemeKey = 'arturblaya-theme';
-  private readonly twinBannerStorageKey = 'arturblaya-twin-announcement-dismissed';
   private readonly mobileLayoutQuery = window.matchMedia('(max-width: 900px)');
 
-  protected showTwinBanner = true;
+  protected isTwinChatOpen = false;
+  protected hasOpenedTwinChat = false;
   protected isIndexOpen = false;
   protected activeSectionId = 'top';
   protected isMobileLayout = this.mobileLayoutQuery.matches;
@@ -47,12 +46,6 @@ export class AppComponent implements OnInit {
   }
 
   public ngOnInit(): void {
-    try {
-      this.showTwinBanner = window.sessionStorage.getItem(this.twinBannerStorageKey) !== 'true';
-    } catch {
-      // The announcement can still be dismissed for the current page.
-    }
-
     let storedTheme: string | null = null;
     try {
       storedTheme = window.localStorage.getItem(this.storageThemeKey);
@@ -65,14 +58,13 @@ export class AppComponent implements OnInit {
     this.applyTheme();
   }
 
-  protected dismissTwinBanner(): void {
-    this.showTwinBanner = false;
-    try {
-      window.sessionStorage.setItem(this.twinBannerStorageKey, 'true');
-    } catch {
-      // Dismissal still applies for the current page.
-    }
-    document.getElementById('top')?.focus({ preventScroll: true });
+  protected toggleTwinChat(): void {
+    this.isTwinChatOpen = !this.isTwinChatOpen;
+    this.hasOpenedTwinChat = true;
+  }
+
+  protected closeTwinChat(): void {
+    this.isTwinChatOpen = false;
   }
 
   protected toggleIndex(): void {

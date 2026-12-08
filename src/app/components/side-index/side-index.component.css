@@ -6,7 +6,7 @@
   --side-index-transition-timing: cubic-bezier(0.22, 1, 0.36, 1);
   display: block;
   position: fixed;
-  top: calc(var(--twin-banner-height) + 1.25rem);
+  top: 1.25rem;
   right: max(2rem, calc((100% - var(--page-max-width)) / 2 + 1rem));
   z-index: 20;
   width: calc((var(--side-index-button-size) * 2) + var(--side-index-gap));
@@ -117,8 +117,8 @@
   top: calc(100% + var(--side-index-gap));
   right: 0;
   width: 15rem;
-  max-height: calc(100vh - var(--twin-banner-height) - 6rem);
-  max-height: calc(100dvh - var(--twin-banner-height) - 6rem);
+  max-height: calc(100vh - 6rem);
+  max-height: calc(100dvh - 6rem);
   overflow: auto;
   padding: 1rem;
   opacity: 0;
@@ -204,7 +204,7 @@
 
   .side-index-controls {
     position: fixed;
-    top: calc(var(--twin-banner-height) + 1rem);
+    top: 1rem;
     right: 1rem;
     width: auto;
     margin-top: 0;
@@ -213,7 +213,7 @@
   .side-index-overlay {
     display: block;
     position: fixed;
-    inset: var(--twin-banner-height) 0 0;
+    inset: 0;
     z-index: 1;
     background: rgba(29, 29, 31, 0.16);
     -webkit-backdrop-filter: blur(4px);
@@ -222,7 +222,7 @@
 
   .side-index {
     position: fixed;
-    top: calc(var(--twin-banner-height) + 1rem + var(--side-index-button-size) + var(--side-index-gap));
+    top: calc(1rem + var(--side-index-button-size) + var(--side-index-gap));
     right: 1rem;
     bottom: 1rem;
     z-index: 2;

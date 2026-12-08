@@ -1,18 +1,5 @@
-@if (showTwinBanner) {
-  <div class="twin-banner">
-    <a href="https://twin.arturblaya.com/" target="_blank" rel="noopener noreferrer" aria-label="Ask my digital twin (opens in a new tab)">
-      <span aria-hidden="true">✨</span>
-      Ask my digital twin
-      <span aria-hidden="true">↗</span>
-    </a>
-    <button class="twin-banner-close" type="button" aria-label="Dismiss digital twin announcement" (click)="dismissTwinBanner()">
-      <span aria-hidden="true">×</span>
-    </button>
-  </div>
-}
-
 <div class="page-layout">
-  <main class="page-shell" id="top" tabindex="-1">
+  <main class="page-shell" id="top">
     <section class="hero panel" aria-labelledby="name">
       <div class="hero-copy">
         <p class="eyebrow">Software Engineer</p>
@@ -160,6 +147,37 @@
     (dismiss)="closeIndex()"
     (themeToggle)="toggleTheme()"
   />
+</div>
+
+<div class="twin-chat" (keydown.escape)="closeTwinChat(); twinLauncher.focus()">
+  <button
+    #twinLauncher
+    class="twin-chat-launcher button-primary"
+    type="button"
+    [attr.aria-label]="isTwinChatOpen ? 'Close digital twin chat' : 'Open digital twin chat'"
+    [attr.aria-expanded]="isTwinChatOpen"
+    aria-controls="twin-chat-panel"
+    (click)="toggleTwinChat()"
+  >
+    @if (isTwinChatOpen) {
+      <span class="twin-chat-close" aria-hidden="true">×</span>
+    } @else {
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5h-1.3L6 21l.9-4A7.5 7.5 0 1 1 20 11.5Z" />
+        <path d="M9 11.5h.01m3.5 0h.01m3.5 0h.01" stroke-width="2.4" />
+      </svg>
+    }
+  </button>
+
+  <section class="twin-chat-panel" id="twin-chat-panel" aria-label="Digital twin chat" [hidden]="!isTwinChatOpen">
+    <div class="twin-chat-heading">
+      <strong>Ask my digital twin</strong>
+      <a href="https://twin.arturblaya.com/" target="_blank" rel="noopener noreferrer" aria-label="Open digital twin in a new tab">Open full chat <span aria-hidden="true">↗</span></a>
+    </div>
+    @if (hasOpenedTwinChat) {
+      <iframe src="https://twin.arturblaya.com/" title="Chat with Artur Blaya's digital twin"></iframe>
+    }
+  </section>
 </div>
 
 <ng-template #timeline let-entries let-academic="academic">
