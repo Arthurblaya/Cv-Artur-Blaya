@@ -1,37 +1,20 @@
-# Artur Blaya Web
+# Artur Blaya · Portfolio
 
-Minimal Angular landing page for `arturblaya.com`, built in Docker and served by `nginx`.
+The source code for Artur Blaya's professional portfolio. The site presents his work in software engineering, technical leadership, and AI integration, alongside his teaching experience and education.
 
-## Stack
+[View the portfolio](https://arturblaya.com/) · [Chat with the digital twin](https://twin.arturblaya.com/)
 
-- Angular 22
-- `nginx`
-- Single `docker-compose.yml`
-- Designed to run behind the centralized `Proxy-Artur-Blaya` edge proxy
+## Project overview
 
-## Networking
+The portfolio is a responsive Angular and TypeScript site with light and dark themes. Visitors can explore Artur's experience or open the integrated chat to ask about his work.
 
-This project does not publish `80/443` on the host.
-It exposes port `80` only on the shared Docker network:
+## Local development
 
-- `artur-blaya-public-network`
+Use a Node.js version supported by [package.json](package.json).
 
-The centralized proxy is responsible for:
-
-- TLS certificates
-- domain routing
-- HTTP to HTTPS redirects
-
-## Run
-
-```bash
-docker compose up -d --build
+```sh
+npm ci
+npm start
 ```
 
-## Commands
-
-```bash
-docker compose up -d --build
-docker compose logs -f web
-docker compose down
-```
+Open [the local site](http://localhost:4200/). Run `npm run build` to create the production build.
