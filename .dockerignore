@@ -5,3 +5,5 @@ dist
 .angular
 npm-debug.log*
 README.md
+
+.ng-serve.log

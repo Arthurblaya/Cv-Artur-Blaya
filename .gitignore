@@ -3,3 +3,5 @@ dist/
 .angular/
 npm-debug.log*
 .DS_Store
+
+.ng-serve.log
