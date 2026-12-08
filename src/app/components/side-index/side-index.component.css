@@ -7,7 +7,7 @@
   display: block;
   position: fixed;
   top: 1.25rem;
-  right: max(1rem, calc((100vw - 1360px) / 2 + 1rem));
+  right: max(2rem, calc((100% - var(--page-max-width)) / 2 + 1rem));
   z-index: 20;
   width: calc((var(--side-index-button-size) * 2) + var(--side-index-gap));
 }

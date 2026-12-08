@@ -3,7 +3,7 @@
 }
 
 .page-layout {
-  width: min(1360px, calc(100% - 2rem));
+  width: min(var(--page-max-width), calc(100% - 2rem));
   margin: 0 auto;
   padding: 0.5rem 0 3rem;
   display: block;
@@ -44,8 +44,7 @@ main > section[id] {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr);
   gap: 1.5rem;
-  min-height: 76vh;
-  padding: 4.25rem 2rem 2rem;
+  padding: 4.5rem 1.75rem 2rem;
   align-items: center;
   background-color: var(--paper-strong);
   background:
@@ -108,17 +107,17 @@ h5 {
 }
 
 h1 {
-  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  font-size: clamp(2.5rem, 5.5vw, 5rem);
   letter-spacing: -0.06em;
 }
 
 h2 {
-  font-size: clamp(2rem, 4vw, 3.3rem);
+  font-size: clamp(1.65rem, 3.25vw, 2.6rem);
   letter-spacing: -0.05em;
 }
 
 h3 {
-  font-size: 1.4rem;
+  font-size: 1.25rem;
   letter-spacing: -0.04em;
 }
 
@@ -127,8 +126,8 @@ h3 {
 .summary,
 .closing-copy p {
   color: var(--muted);
-  font-size: 1.05rem;
-  line-height: 1.8;
+  font-size: 1rem;
+  line-height: 1.65;
 }
 
 .hero-focus {
@@ -139,15 +138,15 @@ h3 {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.9rem;
-  margin-top: 2rem;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
 }
 
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3.25rem;
+  min-height: 2.75rem;
   padding: 0 1.2rem;
   border-radius: 999px;
   border: 1px solid transparent;
@@ -184,8 +183,8 @@ h3 {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 1.25rem;
-  padding: 1.5rem;
+  gap: 1rem;
+  padding: 1.25rem;
   border-radius: 24px;
   border: 1px solid var(--line);
   background-color: var(--paper-strong);
@@ -208,7 +207,7 @@ h3 {
     "Segoe UI",
     sans-serif;
   font-weight: 600;
-  font-size: 2.1rem;
+  font-size: 1.65rem;
 }
 
 .hero-card-grid {
@@ -221,7 +220,7 @@ h3 {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1rem 1.1rem;
+  padding: 0.75rem 0.9rem;
   border-radius: 18px;
   background-color: var(--paper);
   background:
@@ -249,14 +248,14 @@ h3 {
 .footer-panel {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  margin-top: 1.25rem;
-  padding: 1.8rem;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  padding: 1.35rem;
 }
 
 .experience,
 .skills {
-  margin-top: 1.25rem;
+  margin-top: 1rem;
 }
 
 .section-heading {
@@ -269,7 +268,7 @@ h3 {
 }
 
 .timeline-item {
-  padding: 1.5rem;
+  padding: 1.25rem;
   background-color: var(--paper);
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--paper-strong) 95%, transparent), color-mix(in srgb, var(--paper) 88%, transparent)),
@@ -347,12 +346,12 @@ h3 {
 }
 
 .education {
-  margin-top: 1.25rem;
-  padding: 1.8rem;
+  margin-top: 1rem;
+  padding: 1.35rem;
 }
 
 .skills {
-  padding: 1.8rem;
+  padding: 1.35rem;
 }
 
 .skills-grid {
@@ -423,8 +422,8 @@ h3 {
   }
 
   .hero {
-    min-height: auto;
-    padding: 4.25rem 1.4rem 1.4rem;
+    gap: 1.25rem;
+    padding: 4.25rem 1.25rem 1.25rem;
   }
 
   .timeline-topline,
@@ -453,11 +452,14 @@ h3 {
   }
 
   h1 {
-    font-size: clamp(2.75rem, 10vw, 3.5rem);
+    font-size: clamp(2.25rem, 8.5vw, 3.25rem);
   }
 
-  .hero-actions,
-  .button {
+  .hero-actions .button {
+    flex: 1;
+  }
+
+  .closing-copy .button {
     width: 100%;
   }
 }
