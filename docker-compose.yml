@@ -5,6 +5,8 @@ services:
       dockerfile: Dockerfile
     container_name: arturblaya-web
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
     expose:
       - "80"
     networks:
