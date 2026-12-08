@@ -19,13 +19,13 @@ type SkillGroup = {
 
 export const experience: Experience[] = [
   {
-    organization: 'Geprom — Part of Telefónica Tech',
+    organization: 'Geprom (part of Telefónica Tech)',
     context: 'Industrial software and automotive · Remote',
-    period: 'Oct 2025 – Present',
+    period: 'Oct 2025 - Present',
     roles: [
       {
         title: 'Tech Lead',
-        period: 'Jun 2026 – Present',
+        period: 'Jun 2026 - Present',
         highlights: [
           'Designed and delivered a shared industrial software foundation with reusable building blocks and extension points. Multiple customers use it, reducing duplication and improving architectural consistency.',
           'Lead technical initiatives for a five-person development team while staying hands-on. Own architecture, project definition, effort estimates, cost analysis, task breakdowns and resource allocation.',
@@ -37,7 +37,7 @@ export const experience: Experience[] = [
       },
       {
         title: 'Software Engineer',
-        period: 'Oct 2025 – May 2026',
+        period: 'Oct 2025 - May 2026',
         highlights: [
           'Delivered end-to-end software for industrial and automotive clients, building code-first .NET and C# APIs in modular monoliths.',
           'Implemented database integrations, migrations, caching and asynchronous service communication.',
@@ -53,7 +53,7 @@ export const experience: Experience[] = [
     context: 'Renewable energy · Remote',
     roles: [{
       title: 'Software Engineer',
-      period: 'Feb 2024 – Oct 2025',
+      period: 'Feb 2024 - Oct 2025',
       highlights: [
         'Built and maintained TypeScript microservices for a cloud platform that monitors and manages renewable power plants.',
         'Implemented event-driven integrations with RabbitMQ and worked with MongoDB and ClickHouse for storage and processing.',
@@ -68,7 +68,7 @@ export const experience: Experience[] = [
     context: 'Food industry and data intelligence · Barcelona, Spain',
     roles: [{
       title: 'Software Engineer',
-      period: 'Mar 2023 – Feb 2024',
+      period: 'Mar 2023 - Feb 2024',
       highlights: [
         'Built maintainable, extensible .NET and C# services, REST APIs and business logic for major food industry clients.',
         'Implemented data access with MySQL, Entity Framework and Dapper. Contributed to technical decisions and customer delivery within a Scrum team.'
@@ -81,7 +81,7 @@ export const experience: Experience[] = [
     context: 'SaaS and web analytics · Barcelona, Spain · Remote',
     roles: [{
       title: 'Full Stack Developer',
-      period: 'Mar 2022 – Feb 2023',
+      period: 'Mar 2022 - Feb 2023',
       highlights: [
         'Delivered features across the product lifecycle for a startup web analytics platform using TypeScript, React, Next.js and Node.js.',
         'Built and maintained Express APIs backed by MongoDB and integrated Google Analytics and Adobe Analytics data.'
@@ -93,12 +93,12 @@ export const experience: Experience[] = [
 
 export const teaching: Experience[] = [
   {
-    organization: 'UPC Manresa — EPSEM',
+    organization: 'UPC Manresa (EPSEM)',
     context: 'Catalonia, Spain',
     roles: [
       {
         title: 'University Professor',
-        period: 'Sep 2025 – Feb 2026',
+        period: 'Sep 2025 - Feb 2026',
         highlights: [
           'Taught Complementary Technologies II alongside my software engineering work, covering PCB design, Linux system administration and engineering fundamentals.',
           'Designed course materials and paired theory with practical exercises to make complex concepts accessible to engineering students.'
@@ -106,7 +106,7 @@ export const teaching: Experience[] = [
       },
       {
         title: 'University Engineering Mentor',
-        period: 'Sep 2021 – Feb 2022',
+        period: 'Sep 2021 - Feb 2022',
         highlights: [
           'Mentored ICT Systems Engineering students in programming fundamentals, including object-oriented, functional and concurrent programming.',
           'Helped students develop problem-solving skills in programming, mathematics and physics.'
