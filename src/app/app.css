@@ -1,5 +1,32 @@
 :host {
+  --twin-banner-height: 3rem;
   display: block;
+}
+
+.twin-banner {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  min-height: var(--twin-banner-height);
+  padding-inline: 0.75rem;
+  background: var(--paper-strong);
+  background: color-mix(in srgb, var(--accent) 12%, var(--paper-strong));
+  border-bottom: 1px solid var(--line);
+}
+
+.twin-banner a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding-inline: 0.4rem;
+  color: var(--accent-text);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-underline-offset: 0.2em;
 }
 
 .page-layout {
@@ -11,10 +38,11 @@
 
 .page-shell {
   min-width: 0;
+  scroll-margin-top: var(--twin-banner-height);
 }
 
 main > section[id] {
-  scroll-margin-top: 4rem;
+  scroll-margin-top: calc(var(--twin-banner-height) + 4rem);
 }
 
 .panel {
